@@ -1,21 +1,49 @@
-const pasos = [...document.querySelectorAll(".step")];
-        const ant = document.querySelector("#ant");
-        const sig = document.querySelector("#sig");
-        let actual = 0;
+const nombre = document.querySelector("#nombre");
+const boton = document.querySelector("#btnSaludar");
+const limpiar = document.querySelector("#btnLimpiar");
+const resultado = document.querySelector("#resultado");
 
-        function mostrar(i) {
-            actual = i;
-            pasos.forEach((p, n) => p.classList.toggle("on", n === i));
-            document.querySelector("#cont").textContent = "Paso " + (i + 1) + " de " + pasos.length;
-            document.querySelector("#tit").textContent = pasos[i].dataset.t;
-            document.querySelector("#prog").style.width = ((i + 1) / pasos.length * 100) + "%";
-            ant.disabled = i === 0;
-            sig.disabled = i === pasos.length - 1;
-            sig.textContent = i === pasos.length - 1 ? "Guía completada" : "Siguiente";
-            window.scrollTo({ top: 0 });
-        }
+const saludar = (persona) => {
+    return `¡Hola, ${persona}! Bienvenido al sistema.`;
+};
 
-        ant.addEventListener("click", () => mostrar(actual - 1));
-        sig.addEventListener("click", () => mostrar(actual + 1));
-        mostrar(0);
+const procesar = (callback) => {
+    callback();
+};
 
+const esperar = (persona) => {
+    return new Promise((resolve, reject) => {
+        window.setTimeout(() => {
+            if (persona.trim() !== "") {
+                resolve(saludar(persona.trim()));
+            } else {
+                reject("Por favor, ingrese su nombre.");
+            }
+        }, 2000);
+    });
+};
+
+boton.addEventListener("click", () => {
+    procesar(() => {
+        resultado.textContent = "Procesando solicitud...";
+        boton.disabled = true;
+
+        esperar(nombre.value)
+            .then((mensaje) => {
+                resultado.textContent = mensaje;
+            })
+            .catch((error) => {
+                resultado.textContent = error;
+            })
+            .finally(() => {
+                console.log("Proceso finalizado");
+                boton.disabled = false;
+            });
+    });
+});
+
+limpiar.addEventListener("click", () => {
+    nombre.value = "";
+    resultado.textContent = "Aquí aparecerá el mensaje...";
+    nombre.focus();
+});
