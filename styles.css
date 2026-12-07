@@ -233,6 +233,18 @@
             outline-offset: 2px
         }
 
+        .lab-link {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 7px;
+            background: var(--main);
+            color: #fff;
+            font-weight: 650;
+            text-decoration: none
+        }
+
+        .lab-link:hover { background: var(--main-d) }
+
         @media print {
 
             .bar,
